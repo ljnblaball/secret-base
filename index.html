@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Sanice 的秘密基地</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="秘密基地">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky1:light-dark(#6fd3dc,#16204f);--sky2:light-dark(#fff1c4,#5a4a94);--sun:light-dark(#fff7d6,#f7f0d0);--far:light-dark(#a9dcae,#2f4a78);--mid:light-dark(#5fba78,#1f5a5e);--near:light-dark(#2f9459,#17443f);--leaf:light-dark(#3fae5f,#1f6a4d);--leaf2:light-dark(#2a8a4c,#174f3d);--leaf3:light-dark(#6fcf74,#2c8259);--bark:light-dark(#8a5434,#4c2f33);--bark2:light-dark(#6d3f28,#38232b);
+--wall:light-dark(#e2a35f,#9a5f48);--gap:light-dark(#c98544,#7f4a3c);--beam:light-dark(#8a4b2a,#5a3030);--roof:light-dark(#e8503f,#a83244);--roof2:light-dark(#c93a30,#842438);--sign:light-dark(#fff3d6,#ffe9b8);--ink:#4a2415;--in:light-dark(#5b2d22,#ffc95c);--star:light-dark(transparent,#fff6cf);--cloud:light-dark(#ffffff,#7b6db3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky1);color:var(--ink);font:17px/1.45 "Baloo 2","ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{min-height:100%;max-width:900px;margin:auto;padding:14px 16px 0;display:flex;flex-direction:column;justify-content:flex-end}
+main[hidden],#gate[hidden]{display:none}
+#gate{min-height:100%;display:grid;place-content:center;justify-items:center;padding:16px}
+#gate form{position:relative;width:min(430px,calc(100vw - 32px));background:repeating-linear-gradient(var(--wall) 0 38px,var(--gap) 38px 41px);border:12px solid var(--beam);border-radius:26px;padding:20px 22px 22px;display:grid;gap:12px;box-shadow:0 10px 0 var(--bark2)}
+#owl{width:150px;display:block;margin-bottom:-26px}
+#gate h2{margin:0;justify-self:center;background:var(--sign);border-radius:12px;padding:6px 20px 8px;font-size:34px;line-height:1.1;font-weight:400}
+#gate label{justify-self:center;background:var(--sign);border-radius:9px;padding:2px 12px}
+#pw{width:100%;height:58px;border:5px solid var(--beam);border-radius:14px;background:#fff;color:#4a2415;font:26px "Baloo 2",sans-serif;text-align:center;padding:0 10px}
+#pw:focus-visible,#gate button:focus-visible,.lock:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+#gate button{min-height:54px;border:0;border-radius:14px;font:inherit;font-size:22px;cursor:pointer;background:var(--sign);color:var(--ink)}
+#gate #enter{background:#ffd84d;box-shadow:0 5px 0 #c98a00}
+#gate #enter:disabled{opacity:.6}
+#gate .keep{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.keep input{width:24px;height:24px;accent-color:#2f9459}
+#err{min-height:28px;text-align:center;justify-self:center;background:var(--sign);border-radius:9px;padding:2px 12px}#err:empty{visibility:hidden}
+.no{animation:no .4s}@keyframes no{25%{transform:translateX(-10px)}50%{transform:translateX(9px)}75%{transform:translateX(-6px)}}
+.lock{position:absolute;right:-6px;bottom:-8px;min-height:44px;padding:4px 16px;border:0;border-radius:12px;background:var(--sign);color:var(--ink);font:inherit;cursor:pointer}
+.house{position:relative}
+.roof{display:block;width:calc(100% + 24px);margin-left:-12px;height:clamp(110px,19vh,170px);overflow:visible}
+h1{position:relative;margin:clamp(-92px,-10vh,-62px) auto 0;width:max-content;max-width:96%;padding:10px 26px 12px;background:var(--sign);border:5px solid var(--beam);border-radius:14px;font-size:clamp(28px,5.4vw,46px);line-height:1.1;font-weight:400;font-family:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;text-align:center;transform:rotate(-1.5deg);z-index:1;box-shadow:0 6px 0 var(--roof2)}
+.wall{margin:-22px 14px 0;padding:46px clamp(12px,3vw,34px) 18px;background:repeating-linear-gradient(var(--wall) 0 38px,var(--gap) 38px 41px);border-inline:12px solid var(--beam)}
+#doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px clamp(12px,3vw,34px);margin:0;padding:0;list-style:none}
+.room{display:block;width:100%;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;text-align:center}
+.frame{display:block;position:relative;width:min(100%,17vh,150px);min-width:84px;aspect-ratio:4/5;margin:auto;border:7px solid var(--beam);border-bottom-width:9px;border-radius:50% 50% 8px 8px/38% 38% 6px 6px;background:var(--in);overflow:hidden;perspective:500px}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pet{position:absolute;left:12%;bottom:-4%;width:76%;transform:translateY(60%);transition:transform .3s .1s cubic-bezier(.3,1.6,.5,1)}
+.leaf{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 14% 86%,rgba(255,255,255,.18)),var(--c);transform-origin:0 50%;transition:transform .45s ease}
+.leaf::before{content:"";position:absolute;left:50%;top:18%;width:40%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:var(--in);border:5px solid rgba(74,36,21,.35)}
+.leaf::after{content:"";position:absolute;right:11%;top:62%;width:13%;aspect-ratio:1;border-radius:50%;background:#ffd84d;box-shadow:0 3px 0 rgba(74,36,21,.45)}
+.open .leaf,.ready .leaf{transform:rotateY(-104deg)}
+.open .pet{transform:none}
+.name{display:inline-block;margin-top:7px;padding:2px 14px 3px;max-width:100%;background:var(--sign);border-radius:9px;font-size:18px;line-height:1.35;min-height:30px}
+.ready .name{background:#ffd84d}
+.room:active .frame{transform:scale(.97)}
+.room:focus-visible{outline:none}.room:focus-visible .frame{outline:5px solid #fff;outline-offset:3px}
+.deck{height:22px;margin:0 -4px;background:var(--beam);border-radius:6px;box-shadow:0 7px 0 var(--bark2)}
+#say{margin:18px auto 0;width:max-content;max-width:100%;min-height:42px;background:var(--sign);border-radius:16px;padding:7px 18px;font-size:19px;text-align:center}
+.base{height:clamp(30px,6vh,90px)}
+#play{position:fixed;inset:0;background:#000;display:grid;grid-template-rows:auto minmax(0,1fr);z-index:9}
+#play[hidden]{display:none}
+#play div{display:flex;align-items:center;gap:14px;background:var(--roof);color:#fff;padding:6px 12px;font-size:20px}
+#play button{min-height:44px;padding:4px 18px;border:0;border-radius:12px;background:var(--sign);color:var(--ink);font:inherit;cursor:pointer}
+#play iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:560px){#doors{grid-template-columns:repeat(2,minmax(0,1fr))}.frame{width:min(100%,14.5vh,130px)}.wall{margin-inline:4px;border-inline-width:9px}.name{font-size:17px}h1{padding:8px 16px 10px}}
+@media(max-height:560px){.roof{height:78px}h1{margin-top:-56px;font-size:28px}.frame{width:84px}.base{height:24px}}
+@media(prefers-reduced-motion:reduce){.pet,.leaf{transition:none}.no{animation:none}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".8" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#sk)"/>
+<g id="stars" fill="var(--star)"></g>
+<circle cx="985" cy="150" r="62" fill="var(--sun)"/>
+<g fill="var(--cloud)"><path d="M80 190a34 34 0 0 1 52-28 46 46 0 0 1 86 8 30 30 0 0 1 10 58H104a28 28 0 0 1-24-38z"/><path d="M880 268a24 24 0 0 1 38-18 34 34 0 0 1 62 6 22 22 0 0 1 6 42H898a20 20 0 0 1-18-30z"/></g>
+<path d="M0 560Q160 440 340 540T700 510t300 20 200-50v320H0z" fill="var(--far)"/>
+<path d="M0 640Q220 540 430 640t420-20 350 10v170H0z" fill="var(--mid)"/>
+<g id="woods"></g>
+<path d="M520 800q30-120 18-420h124q-12 300 18 420z" fill="var(--bark)"/><path d="M610 800q14-160 6-420h46q-12 300 18 420z" fill="var(--bark2)"/>
+<g fill="var(--leaf2)"><circle cx="250" cy="250" r="150"/><circle cx="950" cy="270" r="150"/><circle cx="420" cy="130" r="170"/><circle cx="790" cy="130" r="170"/><circle cx="600" cy="80" r="180"/></g>
+<g fill="var(--leaf)"><circle cx="215" cy="215" r="125"/><circle cx="925" cy="225" r="130"/><circle cx="390" cy="95" r="145"/><circle cx="760" cy="90" r="145"/><circle cx="575" cy="40" r="160"/></g>
+<g fill="var(--leaf3)"><circle cx="175" cy="170" r="52"/><circle cx="345" cy="55" r="60"/><circle cx="880" cy="170" r="56"/><circle cx="700" cy="40" r="56"/></g>
+<path d="M0 730q300-50 600-20t600-10v100H0z" fill="var(--near)"/>
+<g id="flowers"></g>
+</svg>
+<div id="gate">
+  <svg id="owl" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  <form id="gateForm">
+    <h2>请说暗号</h2>
+    <label for="pw">输入密码才能进基地</label>
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <div class="two"><button type="button" id="peek" aria-pressed="false">看一眼</button><button id="enter">进去</button></div>
+    <label class="keep"><input type="checkbox" id="keep" checked>这台设备记住密码</label>
+    <div id="err" role="alert"></div>
+  </form>
+</div>
+<main hidden>
+<div class="house">
+  <svg class="roof" viewBox="0 0 900 170" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0H750L900 170H0z" fill="var(--roof2)"/><path d="M160 0H740L752 14H148zM118 36H782L808 66H92zM64 96H836L862 126H38z" fill="var(--roof)"/></svg>
+  <h1>Sanice 的秘密基地</h1>
+  <div class="wall"><ul id="doors"></ul></div>
+  <div class="deck"></div>
+  <button class="lock" id="lock">锁门</button>
+</div>
+<div id="say" role="status">敲敲门，看看谁在里面</div>
+<div class="base"></div>
+</main>
+<div id="play" hidden><div><button id="back">回基地</button><span id="now"></span></div></div>
+<script>
+{
+/* 加游戏：在这里写一行，例如
+   {name:'游戏名字', file:'games/xxx/index.html', pic:'games/xxx/cover.png'}
+   从第一扇门开始放，最多 6 个；超过 6 个会自动多出新房间。 */
+const GAMES=[
+  {name:'方块抓抓乐', file:'blocky/index.html', pic:'blocky/cover.jpg'}
+];
+
+const $=i=>document.getElementById(i);
+const COLORS=['#f2705c','#38a7c9','#f2b134','#8b6fd6','#ef7fb0','#56b86b'];
+// 住在空房间里的小动物，画在 100×100 里
+const eyes=(x=17,y=52,r=5)=>`<g fill="#33202a"><circle cx="${50-x}" cy="${y}" r="${r}"/><circle cx="${50+x}" cy="${y}" r="${r}"/></g><g fill="#fff"><circle cx="${48-x}" cy="${y-2}" r="${r*.36}"/><circle cx="${48+x}" cy="${y-2}" r="${r*.36}"/></g>`;
+const cheeks='<g fill="#ff9aa8" opacity=".8"><circle cx="24" cy="65" r="6"/><circle cx="76" cy="65" r="6"/></g>';
+const smile=(y=64)=>`<path d="M42 ${y}q4 6 8 0q4 6 8 0" fill="none" stroke="#33202a" stroke-width="3" stroke-linecap="round"/>`;
+const PETS=[
+ ['小猫','喵，这个房间还空着','<path d="M16 48V14l24 16h20l24-16v34z" fill="#f7a14a"/><path d="M22 32V24l10 8zM78 32V24l-10 8z" fill="#ffd0c2"/><ellipse cx="50" cy="62" rx="38" ry="34" fill="#f7a14a"/><path d="M45 30h10v14H45zM30 33h7v10h-7zM63 33h7v10h-7z" fill="#d97a24"/><path d="M46 58h8l-4 5z" fill="#e0566c"/>'+eyes()+cheeks+smile(66)],
+ ['猫头鹰','咕咕，我在帮你看房间','<path d="M18 40L16 16l22 12h24l22-12-2 24z" fill="#8c5f43"/><ellipse cx="50" cy="62" rx="36" ry="38" fill="#8c5f43"/><ellipse cx="50" cy="82" rx="22" ry="20" fill="#e8cfa6"/><circle cx="35" cy="48" r="16" fill="#fff3d6"/><circle cx="65" cy="48" r="16" fill="#fff3d6"/>'+eyes(15,48,8)+'<path d="M44 58h12l-6 11z" fill="#f5a623"/>'],
+ ['小狐狸','嘘，新游戏还没搬进来','<path d="M12 50V10l28 22h20l28-22v40z" fill="#ee6a35"/><path d="M50 98C20 98 12 72 12 48h76c0 24-8 50-38 50z" fill="#ee6a35"/><path d="M50 98C30 98 18 82 14 62q22-6 36 14 14-20 36-14c-4 20-16 36-36 36z" fill="#fff3e4"/><circle cx="50" cy="77" r="6" fill="#33202a"/>'+eyes(19,54)],
+ ['小刺猬','我在打扫，马上就好','<path d="M50 14l9 10 13-5 2 14 14 2-4 13 11 9-10 9 5 14H10l5-14-10-9 11-9-4-13 14-2 2-14 13 5z" fill="#7a5a4c"/><ellipse cx="50" cy="66" rx="31" ry="28" fill="#f4d6ae"/><circle cx="50" cy="64" r="6" fill="#33202a"/>'+eyes(15,55)+cheeks+smile(74)],
+ ['小青蛙','呱，等你来选游戏','<circle cx="28" cy="32" r="17" fill="#57b84f"/><circle cx="72" cy="32" r="17" fill="#57b84f"/><ellipse cx="50" cy="66" rx="42" ry="34" fill="#57b84f"/><circle cx="28" cy="31" r="11" fill="#fff"/><circle cx="72" cy="31" r="11" fill="#fff"/>'+eyes(22,32,6)+'<path d="M28 66q22 20 44 0" fill="none" stroke="#2c5a2a" stroke-width="4" stroke-linecap="round"/>'+cheeks],
+ ['小兔子','你好呀，下次再来敲门','<ellipse cx="33" cy="24" rx="11" ry="26" fill="#f6efe9"/><ellipse cx="67" cy="24" rx="11" ry="26" fill="#f6efe9"/><ellipse cx="33" cy="26" rx="5" ry="18" fill="#ffb7c4"/><ellipse cx="67" cy="26" rx="5" ry="18" fill="#ffb7c4"/><ellipse cx="50" cy="66" rx="36" ry="33" fill="#f6efe9"/><path d="M45 62h10l-5 6z" fill="#e87a90"/>'+eyes(17,56)+cheeks+smile(70)]];
+
+/* 密码门：这里只存加盐后的校验值，不存密码原文。
+   换密码：重新生成 SALT 和 CHECK（PBKDF2-SHA256，60 万次，密码先转半角、去空格、转小写）。 */
+const SALT='d650564e2073a525acec86a1f875bf5e',CHECK='62194e2074d50d32f5b4be0defcf2c75a7c32eecd4e5974913bee29d774a2948',KEY='base-door';
+const bytes=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+async function digest(p){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p.normalize('NFKC').trim().toLowerCase()),'PBKDF2',false,['deriveBits']);
+  return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes(SALT),iterations:600000},k,256))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const mem=(v)=>{try{if(v===undefined)return localStorage.getItem(KEY);v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}};
+const main=document.querySelector('main');
+function door(open){$('gate').hidden=open;main.hidden=!open;if(!open){$('back').click();$('pw').value='';$('err').textContent=''}}
+$('owl').innerHTML=PETS[1][2];
+$('gateForm').onsubmit=async e=>{e.preventDefault();const p=$('pw').value,b=$('enter');if(!p||b.disabled)return;b.disabled=true;b.textContent='对暗号…';$('err').textContent='';
+  let ok=false,broken=false;try{ok=await digest(p)===CHECK}catch(x){broken=true}
+  b.disabled=false;b.textContent='进去';
+  if(ok){mem($('keep').checked?CHECK:'');$('pw').blur();knock();door(true);return}
+  $('err').textContent=broken?'这个浏览器打不开暗号锁，换一个试试':'暗号不对，再试一次';const f=$('gateForm');f.classList.remove('no');void f.offsetWidth;f.classList.add('no');$('pw').select()};
+$('peek').onclick=()=>{const s=$('pw').type==='password';$('pw').type=s?'text':'password';$('peek').textContent=s?'藏起来':'看一眼';$('peek').setAttribute('aria-pressed',s)};
+$('lock').onclick=()=>{mem('');door(false)};
+
+// 敲门声
+let ac;
+function knock(){try{ac=ac||new AudioContext();ac.resume();for(const t of[0,.13]){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.setValueAtTime(210,n);o.frequency.exponentialRampToValueAtTime(80,n+.09);g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.001,n+.1);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.11)}}catch(e){}}
+
+const rooms=Array.from({length:Math.max(6,Math.ceil(GAMES.length/3)*3)},(_,i)=>GAMES[i]||null);
+rooms.forEach((game,i)=>{
+  const li=document.createElement('li'),b=document.createElement('button'),pet=PETS[i%PETS.length];
+  b.className='room'+(game?' ready':'');b.id='room-'+(i+1);b.style.setProperty('--c',COLORS[i%COLORS.length]);
+  b.innerHTML=`<span class="frame">${game?'<img class="pic" alt="">':`<svg class="pet" viewBox="0 0 100 100" aria-hidden="true">${pet[2]}</svg>`}<span class="leaf"></span></span><span class="name"></span>`;
+  b.querySelector('.name').textContent=game?game.name:'空房间';
+  if(game&&game.pic)b.querySelector('.pic').src=game.pic;
+  if(!game)b.setAttribute('aria-label',`${i+1} 号空房间，敲门`);
+  let timer;
+  b.onclick=()=>{knock();if(game)return enter(game,b);
+    document.querySelectorAll('.room.open').forEach(o=>{if(o!==b)o.classList.remove('open')});
+    b.classList.add('open');$('say').textContent=`${pet[0]}：${pet[1]}`;clearTimeout(timer);timer=setTimeout(()=>b.classList.remove('open'),2600)};
+  li.append(b);$('doors').append(li)});
+if(GAMES.length)$('say').textContent='选一扇门，进去玩吧';
+
+// 游戏在基地里打开，退出时整个关掉，声音也会停
+let from;
+function enter(game,b){from=b;const f=document.createElement('iframe');f.src=game.file;f.title=game.name;f.allow='autoplay; fullscreen';$('now').textContent=game.name;$('play').append(f);$('play').hidden=false;f.onload=()=>f.focus()}
+$('back').onclick=()=>{$('play').querySelector('iframe')?.remove();$('play').hidden=true;from?.focus()};
+
+// 背景里的小树、星星和花
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0h14v-50H-7z" fill="var(--bark)"/><path d="M0-190L52-90H26L60-34H-60L-26-90H-52z" fill="var(--leaf2)"/><path d="M0-190L52-90H26L60-34H8z" fill="var(--near)"/></g>`;
+$('woods').innerHTML=[[60,690,1.2],[170,715,.9],[300,700,.75],[905,700,.8],[1030,715,1],[1150,695,1.3]].map(a=>tree(...a)).join('');
+$('stars').innerHTML=[[60,60],[150,110],[300,330],[520,300],[700,320],[860,60],[1080,60],[1140,210],[1060,300],[40,330],[180,400],[760,400]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${2+i%3}"/>`).join('');
+$('flowers').innerHTML=[[70,770,'#ffd84d'],[190,752,'#ff8fb0'],[330,775,'#fff'],[860,772,'#ff8fb0'],[985,755,'#ffd84d'],[1120,775,'#fff']].map(([x,y,c])=>`<g fill="${c}">${[0,1,2,3,4].map(i=>`<circle cx="${x+9*Math.cos(i*1.257)}" cy="${y+9*Math.sin(i*1.257)}" r="6.5"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="5.5" fill="#f08a24"/>`).join('');
+door(mem()===CHECK);
+}
+</script>
+</body>
+</html>
